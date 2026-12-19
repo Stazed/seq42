@@ -2648,7 +2648,7 @@ mainwnd::update_window_title()
     if(m_mainperf->get_playlist_mode())
     {
     	char num[20];
-    	sprintf(num,"%02d",m_mainperf->get_playlist_index() +1);
+    	snprintf(num, sizeof(num),"%02d",m_mainperf->get_playlist_index() +1);
     	title =
             ( PACKAGE )
             + string(" - Playlist, Song ")

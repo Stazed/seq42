@@ -202,7 +202,7 @@ trackedit::popup_midich_menu()
     /* midi channel menu */
     for( int i = 0; i < 16; i++ )
     {
-        sprintf( b, "%d", i+1 );
+        snprintf( b, sizeof(b) ,"%d", i+1 );
         std::string name = string(b);
         int instrument = global_user_midi_bus_definitions[midi_bus].instrument[i];
 
@@ -236,7 +236,7 @@ void
 trackedit::set_midi_channel( int a_midichannel  )
 {
     char b[16];
-    sprintf( b, "%d", a_midichannel+1 );
+    snprintf( b, sizeof(b) ,"%d", a_midichannel+1 );
     m_entry_channel->set_text(b);
     m_track->set_midi_channel( a_midichannel );
 }
